@@ -2,4 +2,4 @@
 
 Integrantes:
 - Anderson Tejeda Duarte (2025-1933) — Backend
-- Nombre Compañera (matrícula) — Frontend
+- Lenny Nicole (2025-1878) — Frontend
