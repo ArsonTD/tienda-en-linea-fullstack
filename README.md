@@ -1,5 +1,5 @@
 ﻿# Tienda en línea — Proyecto Final
 
 Integrantes:
-- Tu Nombre (matrícula) — Backend
+- Anderson Tejeda Duarte (2025-1933) — Backend
 - Nombre Compañera (matrícula) — Frontend
