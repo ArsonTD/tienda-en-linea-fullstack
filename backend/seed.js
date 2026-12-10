@@ -15,7 +15,7 @@ const productos = [
     precio: 850,
     categoria: 'accesorios',
     stock: 20,
-    imagen: 'uploads/seed/mouse.png',
+    imagen: 'uploads/seed/mouse.jpg',
   },
   {
     nombre: 'Teclado mecánico',
@@ -23,7 +23,7 @@ const productos = [
     precio: 3200,
     categoria: 'accesorios',
     stock: 15,
-    imagen: 'uploads/seed/teclado.png',
+    imagen: 'uploads/seed/teclado.jpg',
   },
   {
     nombre: 'Webcam HD 1080p',
@@ -31,7 +31,7 @@ const productos = [
     precio: 1900,
     categoria: 'accesorios',
     stock: 4,
-    imagen: 'uploads/seed/webcam.png',
+    imagen: 'uploads/seed/webcam.jpg',
   },
   {
     nombre: 'Audífonos Bluetooth',
@@ -39,7 +39,7 @@ const productos = [
     precio: 2500,
     categoria: 'audio',
     stock: 12,
-    imagen: 'uploads/seed/audifonos.png',
+    imagen: 'uploads/seed/audifonos.jpg',
   },
   {
     nombre: 'Bocina portátil',
@@ -47,7 +47,7 @@ const productos = [
     precio: 1800,
     categoria: 'audio',
     stock: 8,
-    imagen: 'uploads/seed/bocina.png',
+    imagen: 'uploads/seed/bocina.jpg',
   },
   {
     nombre: 'Micrófono USB',
@@ -55,7 +55,7 @@ const productos = [
     precio: 2900,
     categoria: 'audio',
     stock: 5,
-    imagen: 'uploads/seed/microfono.png',
+    imagen: 'uploads/seed/microfono.jpg',
   },
   {
     nombre: 'Memoria USB 64 GB',
@@ -63,7 +63,7 @@ const productos = [
     precio: 450,
     categoria: 'almacenamiento',
     stock: 40,
-    imagen: 'uploads/seed/memoria-usb.png',
+    imagen: 'uploads/seed/memoria-usb.jpg',
   },
   {
     nombre: 'Disco SSD 1 TB',
@@ -71,7 +71,7 @@ const productos = [
     precio: 4200,
     categoria: 'almacenamiento',
     stock: 10,
-    imagen: 'uploads/seed/ssd.png',
+    imagen: 'uploads/seed/ssd.jpg',
   },
 ];
 

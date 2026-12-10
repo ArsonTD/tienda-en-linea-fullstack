@@ -87,7 +87,7 @@ Todas las respuestas son JSON. Los errores siempre tienen la forma `{ "mensaje":
 
 Ejemplo de búsqueda con filtro: `GET /productos?buscar=mouse&categoria=accesorios` (la búsqueda no distingue mayúsculas ni acentos).
 
-Las fotos se sirven como archivos estáticos: un producto con `"imagen": "uploads/seed/mouse.png"` se ve en `http://localhost:3000/uploads/seed/mouse.png`.
+Las fotos se sirven como archivos estáticos: un producto con `"imagen": "uploads/seed/mouse.jpg"` se ve en `http://localhost:3000/uploads/seed/mouse.jpg`.
 
 ### Códigos de estado
 
@@ -113,7 +113,7 @@ Las fotos se sirven como archivos estáticos: un producto con `"imagen": "upload
 - **Rutas protegidas:** middleware `verificarToken` (401) seguido de `permitirRoles('admin')` o `permitirRoles('cliente')` (403). La protección está en el backend, no solo en el frontend.
 - **Pedidos:** el backend toma el nombre y el precio de cada producto de la base de datos (no confía en los precios del navegador), calcula el total, comprueba el stock de todos los productos antes de descontar y responde 400 con un mensaje claro si no alcanza. El stock se descuenta con una operación atómica (`stock >= cantidad`), así dos compras simultáneas no pueden dejarlo negativo.
 - **Privacidad:** `GET /pedidos/mis-pedidos` filtra por el id del token; un cliente solo ve sus pedidos y solo el admin ve todos.
-- **Fotos:** se aceptan JPG, PNG y WEBP de hasta 2 MB. Al eliminar un producto o reemplazar su foto se borra el archivo viejo de `uploads/`. Las fotos del seed están en `uploads/seed/` y nunca se borran, para que `npm run seed` siempre las encuentre.
+- **Fotos:** se aceptan JPG, PNG y WEBP de hasta 2 MB. Al eliminar un producto o reemplazar su foto se borra el archivo viejo de `uploads/`. Las fotos del seed están en `uploads/seed/` y nunca se borran, para que `npm run seed` siempre las encuentre. Son fotos de Wikimedia Commons con licencia libre; los autores y licencias están en [`backend/uploads/seed/CREDITOS.md`](backend/uploads/seed/CREDITOS.md).
 
 ## Estructura del proyecto
 
