@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 
 const conectarDB = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
 const { rutaNoEncontrada, manejadorErrores } = require('./middlewares/errores');
 
 // Sin estas variables la API no puede funcionar: se avisa con un mensaje claro
@@ -25,6 +26,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // fotos d
 app.get('/', (req, res) => {
   res.json({ mensaje: 'API de la Tienda en línea funcionando' });
 });
+app.use('/auth', authRoutes);
 
 // Manejo de errores (siempre al final)
 app.use(rutaNoEncontrada);
