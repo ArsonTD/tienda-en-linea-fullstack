@@ -6,6 +6,7 @@ const cors = require('cors');
 const conectarDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const productoRoutes = require('./routes/productoRoutes');
+const pedidoRoutes = require('./routes/pedidoRoutes');
 const { rutaNoEncontrada, manejadorErrores } = require('./middlewares/errores');
 
 // Sin estas variables la API no puede funcionar: se avisa con un mensaje claro
@@ -29,6 +30,7 @@ app.get('/', (req, res) => {
 });
 app.use('/auth', authRoutes);
 app.use('/productos', productoRoutes);
+app.use('/pedidos', pedidoRoutes);
 
 // Manejo de errores (siempre al final)
 app.use(rutaNoEncontrada);
