@@ -1,3 +1,8 @@
 node_modules/
 .env
 .DS_Store
+
+# Fotos subidas desde el panel durante las pruebas (las del seed, en uploads/seed/, se suben al repo)
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/seed/
