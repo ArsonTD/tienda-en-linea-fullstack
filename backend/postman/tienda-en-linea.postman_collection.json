@@ -1,0 +1,295 @@
+{
+  "info": {
+    "name": "Tienda en línea — API",
+    "description": "Colección para probar la API de la tienda. Orden sugerido: Auth → Productos → Pedidos. Los requests de login guardan los tokens en las variables de la colección (tokenAdmin y tokenCliente) y 'Listar productos' guarda el id del primer producto en productoId.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "tokenAdmin", "value": "" },
+    { "key": "tokenCliente", "value": "" },
+    { "key": "productoId", "value": "" },
+    { "key": "pedidoId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Registro de cliente (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Cliente Nuevo\",\n  \"email\": \"nuevo{{$randomInt}}@tienda.com\",\n  \"password\": \"secreto123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/registro"
+          }
+        },
+        {
+          "name": "Registro con email repetido (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Otro\",\n  \"email\": \"cliente@tienda.com\",\n  \"password\": \"secreto123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/registro"
+          }
+        },
+        {
+          "name": "Login admin (guarda tokenAdmin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 con token', () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "if (r.token) pm.collectionVariables.set('tokenAdmin', r.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@tienda.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login cliente (guarda tokenCliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 con token', () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "if (r.token) pm.collectionVariables.set('tokenCliente', r.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"cliente@tienda.com\",\n  \"password\": \"cliente123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login con contraseña incorrecta (401)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@tienda.com\",\n  \"password\": \"incorrecta\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "Listar productos (guarda productoId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const lista = pm.response.json();",
+                  "if (Array.isArray(lista) && lista.length) pm.collectionVariables.set('productoId', lista[0]._id);"
+                ]
+              }
+            }
+          ],
+          "request": { "method": "GET", "url": "{{baseUrl}}/productos" }
+        },
+        {
+          "name": "Buscar y filtrar por categoría",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/productos?buscar=mouse&categoria=accesorios",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"],
+              "query": [
+                { "key": "buscar", "value": "mouse" },
+                { "key": "categoria", "value": "accesorios" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detalle de un producto",
+          "request": { "method": "GET", "url": "{{baseUrl}}/productos/{{productoId}}" }
+        },
+        {
+          "name": "Crear producto con foto (admin, 201)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }] },
+            "method": "POST",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "nombre", "value": "Pad para mouse", "type": "text" },
+                { "key": "descripcion", "value": "Pad de tela antideslizante de 30 x 25 cm", "type": "text" },
+                { "key": "precio", "value": "350", "type": "text" },
+                { "key": "categoria", "value": "accesorios", "type": "text" },
+                { "key": "stock", "value": "25", "type": "text" },
+                { "key": "imagen", "type": "file", "src": "", "description": "Selecciona una foto JPG, PNG o WEBP (máximo 2 MB)" }
+              ]
+            },
+            "url": "{{baseUrl}}/productos"
+          }
+        },
+        {
+          "name": "Editar producto (admin)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }] },
+            "method": "PUT",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "precio", "value": "900", "type": "text" },
+                { "key": "stock", "value": "18", "type": "text" },
+                { "key": "imagen", "type": "file", "src": "", "disabled": true, "description": "Opcional: activa este campo para cambiar la foto" }
+              ]
+            },
+            "url": "{{baseUrl}}/productos/{{productoId}}"
+          }
+        },
+        {
+          "name": "Precio inválido (400)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }] },
+            "method": "PUT",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "precio", "value": "0", "type": "text" },
+                { "key": "stock", "value": "2.5", "type": "text" }
+              ]
+            },
+            "url": "{{baseUrl}}/productos/{{productoId}}"
+          }
+        },
+        {
+          "name": "Crear producto sin token (401)",
+          "request": { "method": "POST", "url": "{{baseUrl}}/productos" }
+        },
+        {
+          "name": "Crear producto como cliente (403)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenCliente}}", "type": "string" }] },
+            "method": "POST",
+            "url": "{{baseUrl}}/productos"
+          }
+        },
+        {
+          "name": "Eliminar producto (admin)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }] },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/productos/{{productoId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "item": [
+        {
+          "name": "Crear pedido (cliente, guarda pedidoId)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 creado', () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "if (r._id) pm.collectionVariables.set('pedidoId', r._id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenCliente}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"producto\": \"{{productoId}}\", \"cantidad\": 2 }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/pedidos"
+          }
+        },
+        {
+          "name": "Pedido con stock insuficiente (400)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenCliente}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    { \"producto\": \"{{productoId}}\", \"cantidad\": 9999 }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/pedidos"
+          }
+        },
+        {
+          "name": "Mis pedidos (cliente)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenCliente}}", "type": "string" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/pedidos/mis-pedidos"
+          }
+        },
+        {
+          "name": "Listar todos los pedidos (admin)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/pedidos"
+          }
+        },
+        {
+          "name": "Listar todos como cliente (403)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenCliente}}", "type": "string" }] },
+            "method": "GET",
+            "url": "{{baseUrl}}/pedidos"
+          }
+        },
+        {
+          "name": "Cambiar estado (admin)",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{tokenAdmin}}", "type": "string" }] },
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"estado\": \"enviado\"\n}" },
+            "url": "{{baseUrl}}/pedidos/{{pedidoId}}/estado"
+          }
+        }
+      ]
+    }
+  ]
+}
