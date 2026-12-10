@@ -103,4 +103,39 @@ const misPedidos = async (req, res, next) => {
   }
 };
 
-module.exports = { crear, misPedidos };
+// GET /pedidos  (admin) — todos los pedidos con el nombre y email del cliente
+const listar = async (req, res, next) => {
+  try {
+    const pedidos = await Pedido.find().populate('usuario', 'nombre email').sort({ createdAt: -1 });
+    res.json(pedidos);
+  } catch (error) {
+    next(error);
+  }
+};
+
+// PUT /pedidos/:id/estado  (admin) — body: { estado }
+const cambiarEstado = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const { estado } = req.body || {};
+
+    if (!Pedido.ESTADOS.includes(estado)) {
+      return res.status(400).json({ mensaje: `Estado no válido. Usa uno de: ${Pedido.ESTADOS.join(', ')}` });
+    }
+
+    const pedido = mongoose.isObjectIdOrHexString(id) ? await Pedido.findById(id) : null;
+    if (!pedido) {
+      return res.status(404).json({ mensaje: 'Pedido no encontrado' });
+    }
+
+    pedido.estado = estado;
+    await pedido.save();
+    await pedido.populate('usuario', 'nombre email');
+
+    res.json(pedido);
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { crear, misPedidos, listar, cambiarEstado };
