@@ -7,6 +7,11 @@ Tienda en línea con panel de administración. Los clientes ven el catálogo con
 - **Backend:** Node.js, Express, MongoDB con Mongoose, JWT y multer, con arquitectura MVC.
 - **Frontend:** HTML, CSS y JavaScript puro.
 
+## Enlaces
+
+- **Repositorio:** https://github.com/ArsonTD/tienda-en-linea-fullstack
+- **Video de la presentación:** https://youtu.be/kw6srPj9-zA
+
 ## Integrantes
 
 | Integrante | Matrícula | Área |
